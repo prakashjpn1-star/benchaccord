@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/benchaccord/blob/main/schemas/coded-summary.schema.json",
+  "title": "BenchAccord coded summary",
+  "description": "Exact coded projection. Undefined n=0 mean/median and n<2 variance/deviation appear as null; the browser explains their reason. Never include the coordinator alias mapping.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "HAND_DERIVED_EXPECTATION",
+        "PUBLISHED_PROJECTION"
+      ]
+    },
+    "protocol_revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "measurand_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "base_unit": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "laboratory_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lab_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "assignment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "mean": {
+            "type": "object",
+            "properties": {
+              "num": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]*)$"
+              },
+              "den": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*$"
+              }
+            },
+            "required": [
+              "num",
+              "den"
+            ],
+            "additionalProperties": false
+          },
+          "accepted_replicates": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "lab_code",
+          "assignment_id",
+          "mean",
+          "accepted_replicates"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200,
+      "minItems": 0
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "mean": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "num": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "den": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "required": [
+            "num",
+            "den"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "median": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "num": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "den": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "required": [
+            "num",
+            "den"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sample_variance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "num": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            },
+            "den": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "required": [
+            "num",
+            "den"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sample_deviation_text": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "display_places": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "protocol_revision",
+    "measurand_id",
+    "base_unit",
+    "laboratory_values",
+    "n",
+    "mean",
+    "median",
+    "sample_variance",
+    "sample_deviation_text",
+    "display_places"
+  ],
+  "additionalProperties": false
+}

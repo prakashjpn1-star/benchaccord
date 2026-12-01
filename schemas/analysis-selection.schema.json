@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prakashjpn1-star/benchaccord/blob/main/schemas/analysis-selection.schema.json",
+  "title": "BenchAccord analysis selection",
+  "description": "Pinned selected versions and reviewed inclusion. Application requires exactly one selected submission per selected assignment and one lab assignment per comparison group.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "analysis_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "protocol_revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "population": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "submission_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "included": {
+            "type": "boolean"
+          },
+          "exclusion_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assignment_id",
+          "submission_id",
+          "included",
+          "exclusion_id"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000,
+      "minItems": 0
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "exclusion_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reviewer_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "exclusion_id",
+          "reviewer_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000,
+      "minItems": 0
+    },
+    "software_revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "protocol_revision",
+    "population",
+    "exclusions",
+    "software_revision"
+  ],
+  "additionalProperties": false
+}

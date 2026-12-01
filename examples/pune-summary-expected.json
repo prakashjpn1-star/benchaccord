@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "HAND_DERIVED_EXPECTATION",
+  "protocol_revision": "metal-blocks-r1",
+  "measurand_id": "edge",
+  "base_unit": "mm",
+  "laboratory_values": [
+    {
+      "lab_code": "K1",
+      "assignment_id": "assign-K1",
+      "mean": {
+        "num": "1",
+        "den": "1"
+      },
+      "accepted_replicates": 2
+    },
+    {
+      "lab_code": "K2",
+      "assignment_id": "assign-K2",
+      "mean": {
+        "num": "2",
+        "den": "1"
+      },
+      "accepted_replicates": 1
+    },
+    {
+      "lab_code": "K3",
+      "assignment_id": "assign-K3",
+      "mean": {
+        "num": "3",
+        "den": "1"
+      },
+      "accepted_replicates": 3
+    }
+  ],
+  "n": 3,
+  "mean": {
+    "num": "2",
+    "den": "1"
+  },
+  "median": {
+    "num": "2",
+    "den": "1"
+  },
+  "sample_variance": {
+    "num": "1",
+    "den": "1"
+  },
+  "sample_deviation_text": "1.00",
+  "display_places": 2
+}

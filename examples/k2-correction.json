@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "submission_id": "submission-K2-r2",
+  "assignment_id": "assign-K2",
+  "supersedes": "submission-K2",
+  "replicates": [
+    {
+      "replicate_id": "K2-1",
+      "status": "MISSING",
+      "reason": "Fictional worksheet record was withdrawn in review."
+    }
+  ],
+  "method_note": "New revision retains the original observation in the predecessor."
+}

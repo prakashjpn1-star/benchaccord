@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "protocol_revision": "metal-blocks-r1",
+  "display_places": 2,
+  "measurands": [
+    {
+      "measurand_id": "edge",
+      "base_unit": "mm",
+      "units": [
+        {
+          "unit_id": "mm",
+          "to_base": {
+            "num": "1",
+            "den": "1"
+          }
+        },
+        {
+          "unit_id": "cm",
+          "to_base": {
+            "num": "10",
+            "den": "1"
+          }
+        }
+      ]
+    }
+  ],
+  "coded_assignments": [
+    {
+      "assignment_id": "assign-K1",
+      "sample_code": "blk-K1",
+      "lab_code": "K1",
+      "measurand_id": "edge",
+      "required_replicates": 2
+    },
+    {
+      "assignment_id": "assign-K2",
+      "sample_code": "blk-K2",
+      "lab_code": "K2",
+      "measurand_id": "edge",
+      "required_replicates": 1
+    },
+    {
+      "assignment_id": "assign-K3",
+      "sample_code": "blk-K3",
+      "lab_code": "K3",
+      "measurand_id": "edge",
+      "required_replicates": 3
+    }
+  ],
+  "submissions": [
+    {
+      "submission_id": "submission-K1",
+      "assignment_id": "assign-K1",
+      "supersedes": null,
+      "replicates": [
+        {
+          "replicate_id": "K1-1",
+          "status": "ACCEPTED",
+          "unit_id": "mm",
+          "value": "1"
+        },
+        {
+          "replicate_id": "K1-2",
+          "status": "ACCEPTED",
+          "unit_id": "mm",
+          "value": "1"
+        }
+      ],
+      "method_note": "Fictional reference block measured at the bench."
+    },
+    {
+      "submission_id": "submission-K2",
+      "assignment_id": "assign-K2",
+      "supersedes": null,
+      "replicates": [
+        {
+          "replicate_id": "K2-1",
+          "status": "ACCEPTED",
+          "unit_id": "cm",
+          "value": "0.2"
+        }
+      ],
+      "method_note": "Fictional reference block measured at the bench."
+    },
+    {
+      "submission_id": "submission-K3",
+      "assignment_id": "assign-K3",
+      "supersedes": null,
+      "replicates": [
+        {
+          "replicate_id": "K3-1",
+          "status": "ACCEPTED",
+          "unit_id": "mm",
+          "value": "3"
+        },
+        {
+          "replicate_id": "K3-2",
+          "status": "ACCEPTED",
+          "unit_id": "mm",
+          "value": "3"
+        },
+        {
+          "replicate_id": "K3-3",
+          "status": "ACCEPTED",
+          "unit_id": "mm",
+          "value": "3"
+        }
+      ],
+      "method_note": "Fictional reference block measured at the bench."
+    }
+  ]
+}
